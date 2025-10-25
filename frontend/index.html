@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Go Learning Playground</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🐹 Go Learning Playground</h1>
+            <p class="subtitle">Interactive code examples for mastering Go</p>
+        </header>
+        
+        <div class="main-content">
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <h2>Features</h2>
+                    <div class="category-filter">
+                        <button class="filter-btn active" data-category="all">All</button>
+                        <button class="filter-btn" data-category="Basics">Basics</button>
+                        <button class="filter-btn" data-category="Types">Types</button>
+                        <button class="filter-btn" data-category="Concurrency">Concurrency</button>
+                        <button class="filter-btn" data-category="Collections">Collections</button>
+                        <button class="filter-btn" data-category="Control Flow">Control</button>
+                        <button class="filter-btn" data-category="Advanced">Advanced</button>
+                    </div>
+                </div>
+                <ul id="feature-list" class="feature-list">
+                    <!-- Features will be loaded here -->
+                </ul>
+            </aside>
+            
+            <main class="editor-section">
+                <div class="feature-info">
+                    <h2 id="feature-title">Select a feature to begin</h2>
+                    <p id="feature-description">Choose a Go feature from the sidebar to see an example and try it yourself.</p>
+                </div>
+                
+                <div class="editor-container">
+                    <div class="editor-header">
+                        <span class="editor-label">Code Editor</span>
+                        <div class="editor-actions">
+                            <button id="reset-btn" class="btn btn-secondary" title="Reset to original code">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M8 3a5 5 0 1 0 4.546 2.914.5.5 0 0 1 .908-.417A6 6 0 1 1 8 2v1z"/>
+                                    <path d="M8 4.466V.534a.25.25 0 0 1 .41-.192l2.36 1.966c.12.1.12.284 0 .384L8.41 4.658A.25.25 0 0 1 8 4.466z"/>
+                                </svg>
+                                Reset
+                            </button>
+                            <button id="run-btn" class="btn btn-primary">
+                                <svg width="16" height="16" viewBox="0 0 16 16" fill="currentColor">
+                                    <path d="M11.596 8.697l-6.363 3.692c-.54.313-1.233-.066-1.233-.697V4.308c0-.63.692-1.01 1.233-.696l6.363 3.692a.802.802 0 0 1 0 1.393z"/>
+                                </svg>
+                                Run Code
+                            </button>
+                        </div>
+                    </div>
+                    <div id="editor"></div>
+                </div>
+                
+                <div class="output-container">
+                    <div class="output-header">
+                        <span class="output-label">Output</span>
+                        <button id="clear-output-btn" class="btn btn-text" title="Clear output">Clear</button>
+                    </div>
+                    <pre id="output" class="output">Run your code to see the output here...</pre>
+                </div>
+            </main>
+        </div>
+    </div>
+    
+    <div id="loading" class="loading">
+        <div class="spinner"></div>
+        <p>Loading Monaco Editor...</p>
+    </div>
+    
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/monaco-editor/0.45.0/min/vs/loader.min.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
+
+
