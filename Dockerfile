@@ -33,6 +33,18 @@ COPY frontend/ ./frontend/
 # Create temp directory for code execution
 RUN mkdir -p /tmp/goplay && chmod 777 /tmp/goplay
 
+# Create a template Go module with pre-installed popular libraries
+WORKDIR /go-template
+RUN go mod init playground-template && \
+    go get github.com/dustin/go-humanize@v1.0.1 && \
+    go get github.com/google/uuid@v1.6.0 && \
+    go get golang.org/x/exp@v0.0.0-20241108190413-2d47ceb2692f && \
+    go get github.com/shopspring/decimal@v1.4.0 && \
+    go mod download && \
+    go mod verify
+
+WORKDIR /app
+
 # Expose port
 EXPOSE 8080
 
@@ -42,6 +54,7 @@ HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
 
 # Run the application
 CMD ["./goplayground"]
+
 
 
 

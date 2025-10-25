@@ -1,14 +1,15 @@
 # 🐹 Go Learning Playground
 
-An interactive, Docker-containerized web application for learning and practicing Go programming. Features 20 core Go concepts with editable, executable code examples running in a beautiful web interface powered by Monaco Editor.
+An interactive, Docker-containerized web application for learning and practicing Go programming. Features 25 comprehensive Go examples including popular third-party libraries, with editable, executable code running in a beautiful web interface powered by Monaco Editor.
 
 ## ✨ Features
 
-- **20 Core Go Concepts**: From basics to advanced topics including concurrency, interfaces, and more
+- **25 Core Go Concepts**: From basics to advanced topics including concurrency, interfaces, and third-party libraries
+- **Popular Go Libraries Pre-installed**: humanize, uuid, decimal, slices, and more
 - **Interactive Code Editor**: Monaco Editor (VS Code's editor) with full Go syntax highlighting
 - **Live Code Execution**: Run and modify code examples directly in the browser
 - **Modern UI**: Clean, responsive design with dark theme
-- **Category Filtering**: Organize examples by Basics, Types, Concurrency, Collections, etc.
+- **Category Filtering**: Organize examples by Basics, Types, Concurrency, Collections, Libraries, etc.
 - **Safe Execution**: Sandboxed code execution with 5-second timeout
 - **Zero Installation**: Everything runs in Docker
 
@@ -45,6 +46,13 @@ An interactive, Docker-containerized web application for learning and practicing
 ### Advanced
 - Closures
 - Context Package
+
+### Libraries (Third-Party)
+- **Human-Readable Formatting** (`github.com/dustin/go-humanize`) - Format numbers, bytes, and times
+- **UUID Generation** (`github.com/google/uuid`) - Generate universally unique identifiers
+- **Precise Decimal Arithmetic** (`github.com/shopspring/decimal`) - Financial calculations without floating-point errors
+- **Slice Utilities** (`golang.org/x/exp/slices`) - Powerful slice operations
+- **Combined Libraries Demo** - Practical example using multiple libraries together
 
 ## 🚀 Quick Start
 
@@ -100,6 +108,19 @@ docker rm go-playground
 ├── Dockerfile             # Multi-stage Docker build
 └── docker-compose.yml     # Docker Compose configuration
 ```
+
+## 📦 Pre-installed Third-Party Libraries
+
+The playground comes with these popular Go libraries pre-installed:
+
+| Library | Version | Purpose |
+|---------|---------|---------|
+| `github.com/dustin/go-humanize` | v1.0.1 | Human-readable formatting |
+| `github.com/google/uuid` | v1.6.0 | UUID generation |
+| `github.com/shopspring/decimal` | v1.4.0 | Precise decimal arithmetic |
+| `golang.org/x/exp/slices` | latest | Slice utilities |
+
+You can use any of these libraries in your code without any additional setup!
 
 ## 🔧 API Documentation
 
@@ -258,6 +279,8 @@ Contributions are welcome! Feel free to:
 ---
 
 **Happy Learning! 🎉**
+
+
 
 
 

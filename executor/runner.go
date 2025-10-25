@@ -27,6 +27,18 @@ func ExecuteCode(code string) ExecuteResponse {
 	}
 	defer os.RemoveAll(tmpDir)
 
+	// Copy pre-configured go.mod and go.sum from template
+	templateModPath := "/go-template/go.mod"
+	templateSumPath := "/go-template/go.sum"
+
+	if err := copyFile(templateModPath, filepath.Join(tmpDir, "go.mod")); err != nil {
+		return ExecuteResponse{Error: fmt.Sprintf("Failed to copy go.mod: %v", err)}
+	}
+
+	if err := copyFile(templateSumPath, filepath.Join(tmpDir, "go.sum")); err != nil {
+		return ExecuteResponse{Error: fmt.Sprintf("Failed to copy go.sum: %v", err)}
+	}
+
 	// Write code to temporary file
 	tmpFile := filepath.Join(tmpDir, "main.go")
 	if err := os.WriteFile(tmpFile, []byte(code), 0644); err != nil {
@@ -37,7 +49,7 @@ func ExecuteCode(code string) ExecuteResponse {
 	ctx, cancel := context.WithTimeout(context.Background(), 5*time.Second)
 	defer cancel()
 
-	cmd := exec.CommandContext(ctx, "go", "run", tmpFile)
+	cmd := exec.CommandContext(ctx, "go", "run", ".")
 	cmd.Dir = tmpDir
 
 	var stdout, stderr bytes.Buffer
@@ -66,5 +78,11 @@ func ExecuteCode(code string) ExecuteResponse {
 	return response
 }
 
-
-
+// copyFile copies a file from src to dst
+func copyFile(src, dst string) error {
+	data, err := os.ReadFile(src)
+	if err != nil {
+		return err
+	}
+	return os.WriteFile(dst, data, 0644)
+}

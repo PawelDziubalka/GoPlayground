@@ -158,6 +158,61 @@ function filterFeatures(category) {
     }
 }
 
+// Convert ANSI color codes to HTML
+function ansiToHtml(text) {
+    const ansiColorMap = {
+        '30': 'color: #000000',  // Black
+        '31': 'color: #cd3131',  // Red
+        '32': 'color: #0dbc79',  // Green
+        '33': 'color: #e5e510',  // Yellow
+        '34': 'color: #2472c8',  // Blue
+        '35': 'color: #bc3fbc',  // Magenta
+        '36': 'color: #11a8cd',  // Cyan
+        '37': 'color: #e5e5e5',  // White
+        '90': 'color: #666666',  // Bright Black (Gray)
+        '91': 'color: #f14c4c',  // Bright Red
+        '92': 'color: #23d18b',  // Bright Green
+        '93': 'color: #f5f543',  // Bright Yellow
+        '94': 'color: #3b8eea',  // Bright Blue
+        '95': 'color: #d670d6',  // Bright Magenta
+        '96': 'color: #29b8db',  // Bright Cyan
+        '97': 'color: #e5e5e5',  // Bright White
+    };
+    
+    // Escape HTML
+    text = text.replace(/&/g, '&amp;')
+               .replace(/</g, '&lt;')
+               .replace(/>/g, '&gt;');
+    
+    // Convert ANSI codes to HTML spans
+    text = text.replace(/\x1b\[([0-9;]+)m/g, (match, codes) => {
+        if (codes === '0' || codes === '') {
+            return '</span>';
+        }
+        
+        const codeList = codes.split(';');
+        let styles = [];
+        
+        for (let code of codeList) {
+            if (code === '1') {
+                styles.push('font-weight: bold');
+            } else if (ansiColorMap[code]) {
+                styles.push(ansiColorMap[code]);
+            }
+        }
+        
+        if (styles.length > 0) {
+            return `<span style="${styles.join('; ')}">`;
+        }
+        return '';
+    });
+    
+    // Close any unclosed spans
+    text += '</span>';
+    
+    return text;
+}
+
 // Run code
 async function runCode() {
     const code = editor.getValue();
@@ -186,7 +241,8 @@ async function runCode() {
             outputElement.textContent = result.error;
             outputElement.className = 'output error';
         } else {
-            outputElement.textContent = result.output || '(no output)';
+            const output = result.output || '(no output)';
+            outputElement.innerHTML = ansiToHtml(output);
             outputElement.className = 'output success';
         }
     } catch (error) {

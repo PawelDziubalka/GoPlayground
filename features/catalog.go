@@ -654,8 +654,269 @@ func main() {
 	time.Sleep(1 * time.Second)
 }`,
 		},
+		{
+			ID:          "humanize",
+			Title:       "Human-Readable Formatting",
+			Description: "Use github.com/dustin/go-humanize to format numbers, bytes, and times in a human-friendly way.",
+			Category:    "Libraries",
+			Code: `package main
+
+import (
+	"fmt"
+	"time"
+	
+	"github.com/dustin/go-humanize"
+)
+
+func main() {
+	// Format large numbers with commas
+	fmt.Println("Number:", humanize.Comma(1234567890))
+	
+	// Format bytes
+	fmt.Println("File size:", humanize.Bytes(2048576))
+	fmt.Println("Large file:", humanize.Bytes(82854982))
+	
+	// Format with SI units
+	fmt.Println("SI format:", humanize.SI(1234567, "B"))
+	
+	// Ordinal numbers
+	fmt.Println("1st place:", humanize.Ordinal(1))
+	fmt.Println("42nd place:", humanize.Ordinal(42))
+	
+	// Time formatting (relative)
+	pastTime := time.Now().Add(-2 * time.Hour)
+	fmt.Println("Time:", humanize.Time(pastTime))
+	
+	futureTime := time.Now().Add(30 * time.Minute)
+	fmt.Println("Future:", humanize.Time(futureTime))
+	
+	// English formatting
+	fmt.Println("Words:", humanize.Comma(1000) + " users")
+}`,
+		},
+		{
+			ID:          "uuid-generation",
+			Title:       "UUID Generation",
+			Description: "Use github.com/google/uuid to generate universally unique identifiers.",
+			Category:    "Libraries",
+			Code: `package main
+
+import (
+	"fmt"
+	
+	"github.com/google/uuid"
+)
+
+func main() {
+	// Generate a new UUID (Version 4)
+	id1 := uuid.New()
+	fmt.Println("UUID v4:", id1.String())
+	
+	// Generate another UUID
+	id2 := uuid.New()
+	fmt.Println("UUID v4:", id2.String())
+	
+	// Parse a UUID string
+	parsed, err := uuid.Parse("550e8400-e29b-41d4-a716-446655440000")
+	if err != nil {
+		fmt.Println("Error parsing:", err)
+	} else {
+		fmt.Println("Parsed UUID:", parsed)
 	}
+	
+	// Generate UUID from namespace and name (Version 5)
+	namespace := uuid.NameSpaceDNS
+	name := "example.com"
+	id5 := uuid.NewSHA1(namespace, []byte(name))
+	fmt.Println("UUID v5 (deterministic):", id5)
+	
+	// Same input produces same UUID v5
+	id5_again := uuid.NewSHA1(namespace, []byte(name))
+	fmt.Println("Same UUID v5:", id5_again)
+	fmt.Println("Are equal:", id5 == id5_again)
+	
+	// Nil UUID
+	var nilUUID uuid.UUID
+	fmt.Println("Nil UUID:", nilUUID)
+	fmt.Println("Is nil:", nilUUID == uuid.Nil)
+}`,
+		},
+		{
+			ID:          "decimal-precision",
+			Title:       "Precise Decimal Arithmetic",
+			Description: "Use github.com/shopspring/decimal for accurate financial calculations without floating-point errors.",
+			Category:    "Libraries",
+			Code: `package main
+
+import (
+	"fmt"
+	
+	"github.com/shopspring/decimal"
+)
+
+func main() {
+	// The problem with float64
+	fmt.Println("=== Float64 Problem ===")
+	var f1, f2 float64 = 0.1, 0.2
+	fmt.Printf("0.1 + 0.2 = %.20f (imprecise!)\n", f1+f2)
+	
+	// Using decimal for precision
+	fmt.Println("\n=== Decimal Solution ===")
+	d1 := decimal.NewFromFloat(0.1)
+	d2 := decimal.NewFromFloat(0.2)
+	sum := d1.Add(d2)
+	fmt.Println("0.1 + 0.2 =", sum)
+	
+	// Financial calculations
+	fmt.Println("\n=== Financial Calculations ===")
+	price := decimal.NewFromFloat(19.99)
+	quantity := decimal.NewFromInt(3)
+	subtotal := price.Mul(quantity)
+	fmt.Println("Price:", price)
+	fmt.Println("Quantity:", quantity)
+	fmt.Println("Subtotal:", subtotal)
+	
+	// Tax calculation (8.5%)
+	taxRate := decimal.NewFromFloat(0.085)
+	tax := subtotal.Mul(taxRate).Round(2)
+	total := subtotal.Add(tax)
+	
+	fmt.Println("Tax (8.5%):", tax)
+	fmt.Println("Total:", total)
+	
+	// Comparison
+	fmt.Println("\n=== Comparisons ===")
+	value1 := decimal.NewFromFloat(10.50)
+	value2 := decimal.NewFromFloat(10.49)
+	fmt.Printf("%s > %s: %v\n", value1, value2, value1.GreaterThan(value2))
+	fmt.Printf("%s == %s: %v\n", value1, value1, value1.Equal(value1))
+}`,
+		},
+		{
+			ID:          "slice-utilities",
+			Title:       "Slice Utilities",
+			Description: "Use golang.org/x/exp/slices for powerful slice operations (Contains, Sort, etc.).",
+			Category:    "Libraries",
+			Code: `package main
+
+import (
+	"fmt"
+	
+	"golang.org/x/exp/slices"
+)
+
+func main() {
+	numbers := []int{5, 2, 8, 1, 9, 3}
+	
+	// Check if slice contains an element
+	fmt.Println("Contains 8:", slices.Contains(numbers, 8))
+	fmt.Println("Contains 10:", slices.Contains(numbers, 10))
+	
+	// Find index of element
+	idx := slices.Index(numbers, 8)
+	fmt.Println("Index of 8:", idx)
+	
+	// Sort a slice
+	sorted := slices.Clone(numbers)
+	slices.Sort(sorted)
+	fmt.Println("Original:", numbers)
+	fmt.Println("Sorted:", sorted)
+	
+	// Check if slices are equal
+	slice1 := []string{"a", "b", "c"}
+	slice2 := []string{"a", "b", "c"}
+	slice3 := []string{"a", "c", "b"}
+	fmt.Println("slice1 == slice2:", slices.Equal(slice1, slice2))
+	fmt.Println("slice1 == slice3:", slices.Equal(slice1, slice3))
+	
+	// Remove duplicates using Compact (requires sorted slice)
+	withDups := []int{1, 2, 2, 3, 3, 3, 4}
+	slices.Sort(withDups) // Must be sorted first
+	unique := slices.Compact(withDups)
+	fmt.Println("With duplicates:", []int{1, 2, 2, 3, 3, 3, 4})
+	fmt.Println("Unique:", unique)
+	
+	// Reverse a slice
+	items := []string{"first", "second", "third"}
+	slices.Reverse(items)
+	fmt.Println("Reversed:", items)
+}`,
+		},
+		{
+			ID:          "combined-libraries",
+			Title:       "Combined Libraries Demo",
+			Description: "A practical example combining multiple libraries for a feature-rich application.",
+			Category:    "Libraries",
+			Code: `package main
+
+import (
+	"fmt"
+	"time"
+	
+	"github.com/dustin/go-humanize"
+	"github.com/google/uuid"
+	"github.com/shopspring/decimal"
+)
+
+type Order struct {
+	ID        uuid.UUID
+	Items     int
+	Subtotal  decimal.Decimal
+	CreatedAt time.Time
 }
 
-
-
+func main() {
+	fmt.Println("╔══════════════════════════════════════════╗")
+	fmt.Println("║    📦 Order Processing System 📦        ║")
+	fmt.Println("╚══════════════════════════════════════════╝")
+	fmt.Println()
+	
+	// Create new order
+	order := Order{
+		ID:        uuid.New(),
+		Items:     3,
+		Subtotal:  decimal.NewFromFloat(127.50),
+		CreatedAt: time.Now().Add(-30 * time.Minute),
+	}
+	
+	// Display order details
+	fmt.Println("📋 Order Details:")
+	fmt.Println("  ─────────────────────────────────────")
+	fmt.Printf("  Order ID:  %s\n", order.ID)
+	fmt.Printf("  Items:     %s items\n", humanize.Comma(int64(order.Items)))
+	fmt.Printf("  Subtotal:  $%s\n", order.Subtotal)
+	fmt.Println()
+	
+	// Calculate tax and total
+	taxRate := decimal.NewFromFloat(0.08)
+	tax := order.Subtotal.Mul(taxRate).Round(2)
+	total := order.Subtotal.Add(tax)
+	
+	fmt.Printf("  Tax (8%%):  $%s\n", tax)
+	fmt.Printf("  ═══════════════════════════════════════\n")
+	fmt.Printf("  💰 TOTAL:   $%s\n", total)
+	fmt.Println()
+	
+	// Time information
+	fmt.Println("⏰ Time Information:")
+	fmt.Println("  ─────────────────────────────────────")
+	fmt.Printf("  Created:   %s\n", humanize.Time(order.CreatedAt))
+	fmt.Println()
+	
+	// Processing summary
+	fmt.Println("📊 Processing Summary:")
+	fmt.Println("  ─────────────────────────────────────")
+	if total.GreaterThan(decimal.NewFromInt(100)) {
+		fmt.Println("  ✓ Large order - Priority shipping applied")
+	} else {
+		fmt.Println("  • Standard shipping")
+	}
+	
+	fmt.Println()
+	fmt.Println("✓ Order processed successfully!")
+	fmt.Println()
+	fmt.Println("Libraries used: humanize, uuid, decimal")
+}`,
+		},
+	}
+}
